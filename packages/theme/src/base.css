@@ -1,0 +1,33 @@
+/**
+ * Base CSS - Variables de diseño ESG Platform 360
+ * Importar en cada app: import '@esg-platform/theme/base.css'
+ */
+:root {
+  --esg-bg-primary: #ffffff;
+  --esg-bg-secondary: #f8fafc;
+  --esg-bg-tertiary: #f1f5f9;
+  --esg-border: #e2e8f0;
+  --esg-text-primary: #0f172a;
+  --esg-text-secondary: #475569;
+  --esg-text-muted: #94a3b8;
+  --esg-accent: #0066cc;
+  --esg-accent-secondary: #3b82f6;
+  --esg-success: #10b981;
+  --esg-warning: #f59e0b;
+  --esg-danger: #dc2626;
+}
+
+[data-theme="dark"] {
+  --esg-bg-primary: #000000;
+  --esg-bg-secondary: #0a0a0a;
+  --esg-bg-tertiary: #111111;
+  --esg-border: #1a1a1a;
+  --esg-text-primary: #ffffff;
+  --esg-text-secondary: #c0c0c0;
+  --esg-text-muted: #777777;
+  --esg-accent: #00ff88;
+  --esg-accent-secondary: #00a8ff;
+  --esg-success: #00ff88;
+  --esg-warning: #ffb800;
+  --esg-danger: #ef4444;
+}

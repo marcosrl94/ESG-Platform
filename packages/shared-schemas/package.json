@@ -1,0 +1,31 @@
+{
+  "name": "@esg-platform/shared-schemas",
+  "version": "1.0.0",
+  "description": "Zod schemas for ESG Platform API validation",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@esg-platform/shared-types": "*",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.22.0"
+  },
+  "files": [
+    "dist"
+  ]
+}

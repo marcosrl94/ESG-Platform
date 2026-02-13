@@ -1,0 +1,39 @@
+/**
+ * Variables CSS unificadas - ESG Platform 360
+ * Importar en el entry point de cada app
+ */
+@layer base {
+  :root {
+    --esg-bg-primary: #000000;
+    --esg-bg-secondary: #0a0a0a;
+    --esg-bg-card: #0a0a0a;
+    --esg-border: #1a1a1a;
+    --esg-text-primary: #ffffff;
+    --esg-text-secondary: #c0c0c0;
+    --esg-text-muted: #777777;
+    --esg-accent: #00ff88;
+    --esg-accent-blue: #00a8ff;
+    --esg-warning: #ffb800;
+  }
+
+  [data-theme="light"] {
+    --esg-bg-primary: #ffffff;
+    --esg-bg-secondary: #f8fafc;
+    --esg-bg-card: #ffffff;
+    --esg-border: #e2e8f0;
+    --esg-text-primary: #0f172a;
+    --esg-text-secondary: #475569;
+    --esg-text-muted: #94a3b8;
+    --esg-accent: #0066cc;
+    --esg-accent-blue: #3b82f6;
+    --esg-warning: #f59e0b;
+  }
+
+  body {
+    background-color: var(--esg-bg-primary);
+    color: var(--esg-text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+}

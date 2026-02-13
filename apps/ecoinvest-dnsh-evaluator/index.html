@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoInvest DNSH Evaluator</title>
+    <!-- Leaflet: se importa desde leaflet/dist/leaflet.css en MapViewer -->
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+      /* Custom scrollbar for better UI in data tables */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+  <script>
+    // CRITICAL: Intercept console.error BEFORE any modules load to prevent "Cannot convert object to primitive value" errors
+    (function() {
+      if (typeof console !== 'undefined' && console.error) {
+        const originalConsoleError = console.error.bind(console);
+        console.error = function(...args) {
+          try {
+            const safeArgs = args.map(function(arg) {
+              if (arg === null || arg === undefined) return String(arg);
+              if (typeof arg === 'object') {
+                try {
+                  if (arg instanceof Error) return arg.message || String(arg);
+                  try { return JSON.stringify(arg); } catch(e) { return String(arg); }
+                } catch(e) { return '[Object]'; }
+              }
+              return String(arg);
+            });
+            originalConsoleError.apply(console, safeArgs);
+          } catch(e) {
+            try { originalConsoleError('[ERROR] Logging failed'); } catch(e2) {}
+          }
+        };
+      }
+    })();
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+package-lock.json
+backend/package-lock.json
+
+# Environment variables
+.env
+backend/.env
+.env.local
+*.env.local
+
+# Build outputs
+dist/
+backend/dist/
+build/
+
+# Logs
+*.log
+backend.log
+frontend.log
+backend/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp

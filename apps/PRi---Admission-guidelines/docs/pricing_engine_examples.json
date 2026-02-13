@@ -1,0 +1,126 @@
+{
+  "scenario_1_overlay_malo_plan_excelente": {
+    "description": "Compensa: overlay alto + plan con B=85, effectiveness 75%",
+    "input": {
+      "product": {
+        "product_type": "SLL",
+        "tenor_years": 7,
+        "amount_millions": 20,
+        "currency": "EUR",
+        "sector": "Agriculture",
+        "geography": "Spain"
+      },
+      "credit_base": {
+        "pd_base_bps": 200,
+        "lgd_base": 0.45,
+        "ead_millions": 20,
+        "baseline_spread_bps": 220,
+        "funding_spread_bps": 150
+      },
+      "physical_risk": {
+        "hazards": [
+          {
+            "hazard_id": "drought",
+            "severity": "High",
+            "probability": 0.7,
+            "aal_pre_millions": 1.2,
+            "horizon_years": 10
+          }
+        ]
+      },
+      "adaptation_plan": {
+        "measures": [
+          {
+            "measure_id": "m1",
+            "capex_millions": 2,
+            "timeline_months": 24,
+            "effectiveness_per_hazard": { "drought": 0.75 },
+            "expected_aal_reduction_pct": 70
+          }
+        ],
+        "bancability_score": 85,
+        "residual_risk_post": { "drought": { "aal_post_millions": 0.3 } },
+        "implementation_risk": 0.1
+      }
+    }
+  },
+  "scenario_2_overlay_malo_plan_malo": {
+    "description": "No compensa: B=35, effectiveness 20%",
+    "input": {
+      "product": {
+        "product_type": "SLL",
+        "tenor_years": 5,
+        "amount_millions": 15
+      },
+      "credit_base": {
+        "pd_base_bps": 200,
+        "lgd_base": 0.5,
+        "ead_millions": 15,
+        "baseline_spread_bps": 230
+      },
+      "physical_risk": {
+        "hazards": [
+          {
+            "hazard_id": "drought",
+            "severity": "High",
+            "probability": 0.6,
+            "aal_pre_millions": 1.2
+          }
+        ]
+      },
+      "adaptation_plan": {
+        "measures": [
+          {
+            "measure_id": "m1",
+            "capex_millions": 0.5,
+            "timeline_months": 36,
+            "effectiveness_per_hazard": { "drought": 0.2 }
+          }
+        ],
+        "bancability_score": 35,
+        "residual_risk_post": { "drought": { "aal_post_millions": 1.0 } },
+        "implementation_risk": 0.5
+      }
+    }
+  },
+  "scenario_3_overlay_medio_plan_medio": {
+    "description": "Compensa parcialmente",
+    "input": {
+      "product": {
+        "product_type": "Green Loan",
+        "tenor_years": 10,
+        "amount_millions": 25
+      },
+      "credit_base": {
+        "pd_base_bps": 150,
+        "lgd_base": 0.4,
+        "ead_millions": 25,
+        "baseline_spread_bps": 180
+      },
+      "physical_risk": {
+        "hazards": [
+          {
+            "hazard_id": "drought",
+            "severity": "Medium",
+            "probability": 0.5,
+            "aal_pre_millions": 0.6,
+            "horizon_years": 10
+          }
+        ]
+      },
+      "adaptation_plan": {
+        "measures": [
+          {
+            "measure_id": "m1",
+            "capex_millions": 1,
+            "timeline_months": 18,
+            "effectiveness_per_hazard": { "drought": 0.5 }
+          }
+        ],
+        "bancability_score": 55,
+        "residual_risk_post": { "drought": { "aal_post_millions": 0.35 } },
+        "implementation_risk": 0.25
+      }
+    }
+  }
+}

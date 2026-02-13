@@ -1,0 +1,32 @@
+{
+  "name": "bbva-spo-generator",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "bash start.sh",
+    "start:fast": "bash start-fast.sh",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "vite",
+    "install:all": "npm install && cd backend && npm install"
+  },
+  "dependencies": {
+    "@esg-platform/api-client": "^1.0.0",
+    "@esg-platform/theme": "^1.0.0",
+    "@esg-platform/ui": "^1.0.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "recharts": "^3.6.0",
+    "socket.io-client": "^4.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

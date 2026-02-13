@@ -1,0 +1,27 @@
+{
+  "name": "@esg-platform/api-client",
+  "version": "1.0.0",
+  "description": "API client for ESG Platform backend",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@esg-platform/shared-types": "*"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "~5.8.0"
+  },
+  "files": ["dist"]
+}

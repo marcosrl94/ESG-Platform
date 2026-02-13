@@ -1,0 +1,5 @@
+{
+  "name": "BBVA SPO Generator",
+  "description": "A sophisticated Second Party Opinion (SPO) generator for BBVA's sustainable finance framework. It leverages AI agents to analyze documentation (TDD, BREEAM, Equator Principles) and validates KPI-linked, Green, and Social products with a focus on double materiality.",
+  "requestFramePermissions": []
+}

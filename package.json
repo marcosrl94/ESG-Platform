@@ -1,0 +1,23 @@
+{
+  "name": "esg-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ESG Platform Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:hub": "npm run dev -w esg-platform-hub",
+    "dev:dnsh": "npm run dev -w ecoinvest-dnsh-evaluator",
+    "dev:physical-risk": "npm run dev -w climaterisk-ai",
+    "dev:advisory": "npm run dev -w greenflow-advisor",
+    "dev:bbva": "npm run dev -w bbva-spo-generator",
+    "dev:backend": "cd apps/ecoinvest-dnsh-evaluator/backend && npm run dev",
+    "build:packages": "npm run build -w @esg-platform/shared-types && npm run build -w @esg-platform/api-client && npm run build -w @esg-platform/theme && npm run build -w @esg-platform/ui && npm run build -w @esg-platform/engines"
+  },
+  "overrides": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

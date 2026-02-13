@@ -1,0 +1,25 @@
+{
+  "name": "@esg-platform/shared-types",
+  "version": "1.0.0",
+  "description": "Core domain types for ESG Platform monorepo",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.0"
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
+}
