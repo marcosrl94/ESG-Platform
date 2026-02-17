@@ -597,18 +597,17 @@ const LoginPage: React.FC = () => {
               </div>
             )}
 
-            {/* Demo Mode - Acceso directo sin login */}
-            {!isRegisterMode && (
-              <div className="mb-5">
-                <a
-                  href={getDemoModeUrl()}
-                  className="w-full flex justify-center items-center py-3 px-4 rounded-lg text-sm font-medium text-black bg-[#00ff88] hover:bg-[#00cc6f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00ff88]/50 transition-all font-mono uppercase tracking-wider mb-4 border border-[#00ff88]/50"
-                >
-                  <Play size={16} className="mr-2 flex-shrink-0" />
-                  VER DEMO PRE-CARGADA
-                </a>
-              </div>
-            )}
+            {/* Demo Mode - Acceso directo sin login (visible en ambas pestañas) */}
+            <div className="mb-5">
+              <a
+                href={getDemoModeUrl()}
+                className="w-full flex justify-center items-center py-3 px-4 rounded-lg text-sm font-medium text-black bg-[#00ff88] hover:bg-[#00cc6f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00ff88]/50 transition-all font-mono uppercase tracking-wider border border-[#00ff88]/50"
+              >
+                <Play size={16} className="mr-2 flex-shrink-0" />
+                VER DEMO PRE-CARGADA
+              </a>
+              <p className="text-[10px] text-[#666666] text-center mt-1.5">Entra sin login con datos de ejemplo</p>
+            </div>
 
             {/* Google Sign In Button */}
             {!isRegisterMode && (
