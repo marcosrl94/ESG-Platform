@@ -9,6 +9,7 @@ import { Home, ChevronRight } from 'lucide-react';
 import { ModuleSwitcher } from '@esg-platform/ui';
 import { Client, Operation, Asset } from '../types';
 import { OnlineUsersIndicator } from './OnlineUsersIndicator';
+import { isDemoMode } from '../utils/demoMode';
 
 interface AppHeaderProps {
   theme: 'light' | 'dark';
@@ -33,8 +34,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   setSelectedOperationId,
   setCurrentView,
 }) => {
-  if (currentView === 'dashboard') return null;
-
   const getViewTitle = (): string => {
     if (currentView === 'client-detail' && selectedClient) {
       const name = String(selectedClient.name || '');
@@ -62,6 +61,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
     <header className={`border-b z-10 flex-shrink-0 transition-colors relative ${
       theme === 'dark' ? 'bg-black border-[#1a1a1a]' : 'bg-white border-gray-200'
     }`}>
+      {isDemoMode() && (
+        <div className={`px-4 py-2 text-center text-xs font-mono uppercase tracking-wider ${
+          theme === 'dark' ? 'bg-[#00ff88]/20 text-[#00ff88] border-b border-[#00ff88]/30' : 'bg-amber-100 text-amber-800 border-b border-amber-200'
+        }`}>
+          Modo demostración · Datos de ejemplo pre-cargados · Sin backend
+        </div>
+      )}
+      {currentView !== 'dashboard' && (
       <div className="px-8 py-4">
         {/* Right Side Actions */}
         <div className="absolute top-4 right-4 flex items-center space-x-3">
@@ -157,6 +164,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           {getViewTitle()}
         </h1>
       </div>
+      )}
     </header>
   );
 };

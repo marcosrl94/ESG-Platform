@@ -602,6 +602,39 @@ export const DEMO_OPERATIONS: Operation[] = [
           overallStatus: 'Conditional'
         }
       },
+    ],
+    evidenceDocuments: [
+      {
+        id: 'ev-1',
+        operationId: 'op-1',
+        name: 'Technical Due Diligence - Iberia Solar PV',
+        type: EvidenceType.TECHNICAL_DUE_DILIGENCE,
+        description: 'TDD completo realizado por consultora externa. Incluye análisis técnico, financiero y de riesgos climáticos.',
+        uploadDate: '2024-01-15T10:00:00Z',
+        uploadedBy: 'Analyst User',
+        fileUrl: 'https://example.com/documents/tdd-iberia-solar.pdf',
+        documentDate: '2024-01-10',
+        author: 'Consultora XYZ',
+        language: 'ES',
+        relatedObjective: DnshObjective.MITIGATION,
+        tags: ['TDD', 'Solar PV', 'Climate Risk']
+      },
+      {
+        id: 'ev-2',
+        operationId: 'op-1',
+        assetId: 'a1',
+        name: 'EIA - Seville PV Plant A',
+        type: EvidenceType.ENVIRONMENTAL_IMPACT_ASSESSMENT,
+        description: 'Estudio de Impacto Ambiental para la planta fotovoltaica de Sevilla. Aprobado por autoridad competente.',
+        uploadDate: '2024-01-20T14:30:00Z',
+        uploadedBy: 'Analyst User',
+        fileUrl: 'https://example.com/documents/eia-seville-pv.pdf',
+        documentDate: '2023-12-15',
+        author: 'Environmental Consulting Group',
+        language: 'ES',
+        relatedObjective: DnshObjective.BIODIVERSITY,
+        tags: ['EIA', 'Biodiversity', 'Environmental']
+      }
     ]
   },
   {
@@ -637,7 +670,37 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'Medium',
           temperatureToleranceC: 35,
           naceCode: 'H.52.10',
-          taxonomyActivity: '7.7'
+          taxonomyActivity: '7.7',
+          substantialContribution: DnshObjective.ADAPTATION,
+          adaptationHazardScope: {
+            'h2': 'In Scope',
+            'h5': 'In Scope',
+            'h21': 'In Scope',
+          },
+          exposureKPIs: {
+            'h2': { kpi: 'Heat Stress Index', value: 5, unit: 'events/year', threshold: 10, thresholdUnit: 'events/year', status: 'Below Threshold', assessmentDate: '2024-02-01' },
+            'h21': { kpi: 'Flood Risk', value: 0.3, unit: '0-1', threshold: 0.5, thresholdUnit: '0-1', status: 'Below Threshold', assessmentDate: '2024-02-01' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a4',
+          evaluationDate: '2024-02-01T10:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['LED lighting', 'Efficient HVAC'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Conditional',
+          adaptationStatusPostMeasures: 'Compliant',
+          adaptationRiskBand: 'Moderate',
+          waterStatus: 'Compliant',
+          waterEvidence: ['Rainwater harvesting'],
+          circularStatus: 'Compliant',
+          circularEvidence: ['Recycling program'],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: ['Waste management plan'],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: ['No impact on protected areas'],
+          overallStatus: 'Compliant'
         }
       },
       { 
@@ -656,7 +719,35 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'Medium',
           temperatureToleranceC: 35,
           naceCode: 'H.52.10',
-          taxonomyActivity: '7.7'
+          taxonomyActivity: '7.7',
+          substantialContribution: DnshObjective.ADAPTATION,
+          adaptationHazardScope: {
+            'h2': 'In Scope',
+            'h21': 'In Scope',
+          },
+          exposureKPIs: {
+            'h2': { kpi: 'Heat Stress Index', value: 6, unit: 'events/year', threshold: 10, thresholdUnit: 'events/year', status: 'Below Threshold', assessmentDate: '2024-02-05' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a5',
+          evaluationDate: '2024-02-05T14:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['Solar panels on roof'],
+          adaptationStatus: 'Conditional',
+          adaptationStatusPreMeasures: 'Conditional',
+          adaptationStatusPostMeasures: 'Conditional',
+          adaptationRiskBand: 'Moderate',
+          waterStatus: 'Compliant',
+          waterEvidence: [],
+          circularStatus: 'Compliant',
+          circularEvidence: [],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: [],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: [],
+          overallStatus: 'Conditional'
         }
       },
     ]
@@ -687,15 +778,45 @@ export const DEMO_OPERATIONS: Operation[] = [
         lng: 6.2278, 
         exposedValue: 280000000, 
         attributes: {
-          elevationMeters: -25, // Below sea level (offshore)
+          elevationMeters: -25,
           distanceToCoastKm: 15,
           yearBuilt: 2024,
-          floodProtectionLevel: 0, // N/A for offshore
+          floodProtectionLevel: 0,
           waterDependency: 'Low',
           temperatureToleranceC: 40,
           naceCode: 'D.35.11',
           taxonomyActivity: '4.1',
-          substantialContribution: DnshObjective.MITIGATION
+          substantialContribution: DnshObjective.MITIGATION,
+          capacity: 500,
+          capacityUnit: 'MW',
+          adaptationHazardScope: {
+            'h8': 'In Scope',
+            'h10': 'In Scope',
+            'h17': 'In Scope',
+          },
+          exposureKPIs: {
+            'h10': { kpi: 'Cyclone Frequency', value: 1.2, unit: 'events/year', threshold: 3, thresholdUnit: 'events/year', status: 'Below Threshold', assessmentDate: '2024-02-10' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a6',
+          evaluationDate: '2024-02-10T09:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['Offshore wind - zero emissions', 'Grid connection for renewables'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Conditional',
+          adaptationStatusPostMeasures: 'Compliant',
+          adaptationRiskBand: 'Moderate',
+          waterStatus: 'Compliant',
+          waterEvidence: ['No water extraction'],
+          circularStatus: 'Compliant',
+          circularEvidence: ['Turbine recycling plan', 'Steel reuse'],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: ['No hazardous materials'],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: ['Marine mammal monitoring', 'Bird strike mitigation'],
+          overallStatus: 'Compliant'
         }
       },
       { 
@@ -714,7 +835,31 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'Low',
           temperatureToleranceC: 45,
           naceCode: 'D.35.12',
-          taxonomyActivity: '4.2'
+          taxonomyActivity: '4.2',
+          substantialContribution: DnshObjective.MITIGATION,
+          adaptationHazardScope: {
+            'h17': 'In Scope',
+            'h10': 'In Scope',
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a7',
+          evaluationDate: '2024-02-12T11:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['Grid infrastructure for renewables'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Compliant',
+          adaptationStatusPostMeasures: 'Compliant',
+          waterStatus: 'Compliant',
+          waterEvidence: [],
+          circularStatus: 'Compliant',
+          circularEvidence: [],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: [],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: [],
+          overallStatus: 'Compliant'
         }
       },
     ]
@@ -752,7 +897,38 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'High',
           temperatureToleranceC: 35,
           naceCode: 'H.52.22',
-          taxonomyActivity: '6.8'
+          taxonomyActivity: '6.8',
+          substantialContribution: DnshObjective.ADAPTATION,
+          adaptationHazardScope: {
+            'h17': 'In Scope',
+            'h21': 'In Scope',
+            'h23': 'In Scope',
+          },
+          exposureKPIs: {
+            'h17': { kpi: 'Sea Level Rise', value: 12, unit: 'cm', threshold: 20, thresholdUnit: 'cm', status: 'Below Threshold', assessmentDate: '2024-02-15' },
+            'h21': { kpi: 'Coastal Flood Risk', value: 0.45, unit: '0-1', threshold: 0.5, thresholdUnit: '0-1', status: 'Below Threshold', assessmentDate: '2024-02-15' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a8',
+          evaluationDate: '2024-02-15T10:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['Electric cranes', 'Shore power'],
+          adaptationStatus: 'Conditional',
+          adaptationStatusPreMeasures: 'Non-Compliant',
+          adaptationStatusPostMeasures: 'Conditional',
+          adaptationRiskBand: 'High',
+          waterStatus: 'Compliant',
+          waterEvidence: ['Water discharge permits'],
+          circularStatus: 'Compliant',
+          circularEvidence: ['Waste management'],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: ['Oil spill prevention'],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: ['Underwater noise mitigation'],
+          overallStatus: 'Conditional',
+          overallNotes: 'Sea level rise adaptation measures under implementation.'
         }
       },
       { 
@@ -771,7 +947,31 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'Medium',
           temperatureToleranceC: 30,
           naceCode: 'H.52.22',
-          taxonomyActivity: '7.7'
+          taxonomyActivity: '7.7',
+          substantialContribution: DnshObjective.ADAPTATION,
+          adaptationHazardScope: {
+            'h17': 'In Scope',
+            'h2': 'In Scope',
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a9',
+          evaluationDate: '2024-02-18T14:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['High efficiency building'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Compliant',
+          adaptationStatusPostMeasures: 'Compliant',
+          waterStatus: 'Compliant',
+          waterEvidence: [],
+          circularStatus: 'Compliant',
+          circularEvidence: [],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: [],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: [],
+          overallStatus: 'Compliant'
         }
       },
     ]
@@ -806,10 +1006,41 @@ export const DEMO_OPERATIONS: Operation[] = [
           distanceToCoastKm: 300,
           yearBuilt: 2023,
           floodProtectionLevel: 100,
-          waterDependency: 'High', // Cooling systems
-          temperatureToleranceC: 25, // Critical for servers
+          waterDependency: 'High',
+          temperatureToleranceC: 25,
           naceCode: 'J.63.11',
-          taxonomyActivity: '8.1'
+          taxonomyActivity: '8.1',
+          substantialContribution: DnshObjective.MITIGATION,
+          capacity: 15,
+          capacityUnit: 'MW IT',
+          adaptationHazardScope: {
+            'h2': 'In Scope',
+            'h5': 'In Scope',
+            'h18': 'In Scope',
+          },
+          exposureKPIs: {
+            'h2': { kpi: 'Cooling Demand', value: 2.1, unit: 'PUE', threshold: 1.5, thresholdUnit: 'PUE', status: 'Above Threshold', assessmentDate: '2024-02-20' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a10',
+          evaluationDate: '2024-02-20T09:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['100% renewable PPA', 'PUE 1.3'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Conditional',
+          adaptationStatusPostMeasures: 'Compliant',
+          adaptationRiskBand: 'Moderate',
+          waterStatus: 'Conditional',
+          waterEvidence: ['Closed-loop cooling', 'Water recycling'],
+          circularStatus: 'Compliant',
+          circularEvidence: ['Server recycling program'],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: ['No hazardous materials'],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: ['Urban location - no impact'],
+          overallStatus: 'Compliant'
         }
       },
       { 
@@ -828,7 +1059,33 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'High',
           temperatureToleranceC: 25,
           naceCode: 'J.63.11',
-          taxonomyActivity: '8.1'
+          taxonomyActivity: '8.1',
+          substantialContribution: DnshObjective.MITIGATION,
+          capacity: 20,
+          capacityUnit: 'MW IT',
+          adaptationHazardScope: {
+            'h2': 'In Scope',
+            'h5': 'In Scope',
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a11',
+          evaluationDate: '2024-02-22T11:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['Green building certified'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Compliant',
+          adaptationStatusPostMeasures: 'Compliant',
+          waterStatus: 'Compliant',
+          waterEvidence: ['Dry cooling hybrid'],
+          circularStatus: 'Compliant',
+          circularEvidence: [],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: [],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: [],
+          overallStatus: 'Compliant'
         }
       },
     ]
@@ -866,41 +1123,55 @@ export const DEMO_OPERATIONS: Operation[] = [
           waterDependency: 'Low',
           temperatureToleranceC: 50,
           naceCode: 'H.49.41',
-          taxonomyActivity: '6.6'
+          taxonomyActivity: '6.6',
+          substantialContribution: DnshObjective.ADAPTATION,
+          adaptationHazardScope: {
+            'h19': 'In Scope',
+            'h21': 'In Scope',
+            'h26': 'In Scope',
+          },
+          exposureKPIs: {
+            'h19': { kpi: 'Drought Index', value: 0.35, unit: '0-1', threshold: 0.5, thresholdUnit: '0-1', status: 'Below Threshold', assessmentDate: '2024-02-25' },
+            'h21': { kpi: 'Flood Risk', value: 0.25, unit: '0-1', threshold: 0.4, thresholdUnit: '0-1', status: 'Below Threshold', assessmentDate: '2024-02-25' }
+          }
+        },
+        dnshEvaluation: {
+          assetId: 'a12',
+          evaluationDate: '2024-02-25T10:00:00Z',
+          evaluator: 'Analyst User',
+          mitigationStatus: 'Compliant',
+          mitigationEvidence: ['No direct emissions', 'Maintenance vehicles electrification plan'],
+          adaptationStatus: 'Compliant',
+          adaptationStatusPreMeasures: 'Conditional',
+          adaptationStatusPostMeasures: 'Compliant',
+          adaptationRiskBand: 'Moderate',
+          waterStatus: 'Compliant',
+          waterEvidence: ['Drainage system certified'],
+          circularStatus: 'Conditional',
+          circularEvidence: ['Asphalt recycling 30%'],
+          pollutionStatus: 'Compliant',
+          pollutionEvidence: ['Runoff treatment'],
+          biodiversityStatus: 'Compliant',
+          biodiversityEvidence: ['Wildlife passages', 'Vegetation corridors'],
+          overallStatus: 'Compliant'
         }
       },
     ],
     evidenceDocuments: [
       {
-        id: 'ev-1',
-        operationId: 'op-1',
-        name: 'Technical Due Diligence - Iberia Solar PV',
+        id: 'ev-3',
+        operationId: 'op-6',
+        name: 'Technical Due Diligence - A-4 Highway',
         type: EvidenceType.TECHNICAL_DUE_DILIGENCE,
-        description: 'TDD completo realizado por consultora externa. Incluye análisis técnico, financiero y de riesgos climáticos.',
-        uploadDate: '2024-01-15T10:00:00Z',
+        description: 'TDD para sección A-4 km 50-75. Análisis de riesgos climáticos en infraestructura vial.',
+        uploadDate: '2024-02-20T10:00:00Z',
         uploadedBy: 'Analyst User',
-        fileUrl: 'https://example.com/documents/tdd-iberia-solar.pdf',
-        documentDate: '2024-01-10',
-        author: 'Consultora XYZ',
+        fileUrl: 'https://example.com/documents/tdd-a4-highway.pdf',
+        documentDate: '2024-02-15',
+        author: 'Infrastructure Advisors',
         language: 'ES',
-        relatedObjective: DnshObjective.MITIGATION,
-        tags: ['TDD', 'Solar PV', 'Climate Risk']
-      },
-      {
-        id: 'ev-2',
-        operationId: 'op-1',
-        assetId: 'a1',
-        name: 'EIA - Seville PV Plant A',
-        type: EvidenceType.ENVIRONMENTAL_IMPACT_ASSESSMENT,
-        description: 'Estudio de Impacto Ambiental para la planta fotovoltaica de Sevilla. Aprobado por autoridad competente.',
-        uploadDate: '2024-01-20T14:30:00Z',
-        uploadedBy: 'Analyst User',
-        fileUrl: 'https://example.com/documents/eia-seville-pv.pdf',
-        documentDate: '2023-12-15',
-        author: 'Environmental Consulting Group',
-        language: 'ES',
-        relatedObjective: DnshObjective.BIODIVERSITY,
-        tags: ['EIA', 'Biodiversity', 'Environmental']
+        relatedObjective: DnshObjective.ADAPTATION,
+        tags: ['TDD', 'Highway', 'Climate Risk']
       }
     ]
   }

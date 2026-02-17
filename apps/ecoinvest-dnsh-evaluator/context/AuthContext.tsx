@@ -21,6 +21,7 @@ import {
   getAuthProvider,
   SessionConfig,
 } from '../utils/sessionManager';
+import { isDemoMode } from '../utils/demoMode';
 
 interface AuthContextType {
   user: User | null;
@@ -38,8 +39,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Feature flag: Use API or local auth
 const USE_API_ENV = import.meta.env.VITE_USE_API === 'true' || !!import.meta.env.VITE_API_URL;
 
-// En Vercel (producción) siempre usar la API (backend en Railway)
+// En Vercel (producción) usar API salvo en modo demo (/demo)
 const shouldUseAPI = () => {
+  if (isDemoMode()) return false; // Demo: datos locales, sin API
   if (typeof window !== 'undefined' && window.location?.origin?.includes('vercel.app')) {
     return true; // Producción: API en Railway
   }
@@ -92,6 +94,27 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             logger.error('Google OAuth callback failed:', e);
             setError((e as Error)?.message || 'Error al procesar login de Google');
             setIsLoading(false);
+          }
+        }
+
+        // Modo demo: auto-login con usuario demo si no hay sesión
+        if (isDemoMode()) {
+          const storedUser = getStoredUser();
+          if (!storedUser || !getStoredToken()) {
+            const demoUser = {
+              id: 'demo-user',
+              email: 'demo@ecoinvest.com',
+              name: 'Usuario Demo',
+              role: 'Analyst' as const,
+              avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+              createdAt: new Date().toISOString(),
+              isActive: true,
+              permissions: getPermissionsForRole('Analyst'),
+            };
+            storeSession(demoUser, 'demo-token', { rememberMe: false, keepSignedIn: true, authProvider: 'local' });
+            setUser(demoUser);
+            setIsLoading(false);
+            return;
           }
         }
 

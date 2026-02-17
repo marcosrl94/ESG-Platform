@@ -16,9 +16,10 @@ import {
   safeApiCall,
   validateApiResponse 
 } from '../utils/apiTransformers';
+import { isDemoMode } from '../utils/demoMode';
 
-// Feature flag: Use API or local storage
-const USE_API = import.meta.env.VITE_USE_API === 'true' || import.meta.env.VITE_API_URL;
+// Feature flag: Use API or local storage. En modo demo siempre usar datos locales.
+const USE_API = !isDemoMode() && (import.meta.env.VITE_USE_API === 'true' || import.meta.env.VITE_API_URL);
 
 /**
  * Data Store - Fallback in-memory store when API is not available

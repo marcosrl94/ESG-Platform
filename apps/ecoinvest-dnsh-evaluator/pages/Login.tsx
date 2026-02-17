@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, UserPlus, Eye, EyeOff, CheckCircle, X, Building2, Users, Briefcase } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, UserPlus, Eye, EyeOff, CheckCircle, X, Building2, Users, Briefcase, Play } from 'lucide-react';
+import { getDemoModeUrl } from '../utils/demoMode';
 import { UserRole } from '../types';
 import PalantirLoader from '../components/PalantirLoader';
 import { initGoogleAuth } from '../services/auth';
@@ -593,6 +594,19 @@ const LoginPage: React.FC = () => {
                 >
                   <X size={14} />
                 </button>
+              </div>
+            )}
+
+            {/* Demo Mode - Acceso directo sin login */}
+            {!isRegisterMode && (
+              <div className="mb-5">
+                <a
+                  href={getDemoModeUrl()}
+                  className="w-full flex justify-center items-center py-3 px-4 rounded-lg text-sm font-medium text-black bg-[#00ff88] hover:bg-[#00cc6f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00ff88]/50 transition-all font-mono uppercase tracking-wider mb-4 border border-[#00ff88]/50"
+                >
+                  <Play size={16} className="mr-2 flex-shrink-0" />
+                  VER DEMO PRE-CARGADA
+                </a>
               </div>
             )}
 
